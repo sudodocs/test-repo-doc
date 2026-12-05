@@ -67,7 +67,7 @@ The API does not use versioning; routes are exposed directly under `/api/invoice
 
 The service does not enforce rate limits, pagination, or payload size limits (source: `app.py`). Because `INVOICES` is stored in memory, data does not persist across service restarts (source: `app.py`).
 
-[Needs input: Are there rate limits, pagination limits, or maximum amount_cents limits?]
+[Needs input: Are there rate limits, pagination limits, or maximum total_cents limits?]
 
 ## Open questions
 
