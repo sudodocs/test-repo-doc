@@ -46,7 +46,7 @@ The service does not implement authentication or authorization checks on any rou
 ### `POST /api/invoices/<int:invoice_id>/dispatch`
 
 * **Method:** `POST` (source: `app.py`)
-* **Path:** `/api/invoices/<int:invoice_id>/send` (source: `app.py`)
+* **Path:** `/api/invoices/<int:invoice_id>/dispatch` (source: `app.py`)
 * **Input:** `invoice_id` integer path parameter (source: `app.py`)
 * **Output:** `200 OK` with the updated invoice object with `"status": "sent"` (source: `app.py`)
 * **Errors:** `404 Not Found` with `{"error": "not found"}` if `invoice_id` does not exist in `INVOICES` (source: `app.py`)
