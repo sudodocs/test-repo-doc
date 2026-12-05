@@ -39,7 +39,7 @@ The service does not implement authentication or authorization checks on any rou
 * **Method:** `POST` (source: `app.py`)
 * **Path:** `/api/invoices` (source: `app.py`)
 * **Input:** JSON body containing `customer` (string) and `total_cents` (integer) (source: `app.py`)
-* **Output:** `201 Created` with the created invoice object: `{"id": invoice_id, "customer": data["customer"], "total_cents": data["total_cents"], "status": "draft"}` (source: `app.py`)
+* **Output:** `201 Created` with the created invoice object (where `id` is an integer), for example: `{"id": 1, "customer": "Acme Corp", "total_cents": 2500, "status": "draft"}` (source: `app.py`)
 * **Errors:** `400 Bad Request` with `{"error": "customer and total_cents are required"}` if `customer` is missing or falsy, or if `total_cents` is not an `int` (source: `app.py`)
 * **Permission:** None (source: `app.py`)
 
@@ -67,11 +67,11 @@ The API does not use versioning; routes are exposed directly under `/api/invoice
 
 The service does not enforce rate limits, pagination, or payload size limits (source: `app.py`). Because `INVOICES` is stored in memory, data does not persist across service restarts (source: `app.py`).
 
-[Needs input: Are there rate limits, pagination limits, or maximum total_cents limits?]
+[Needs input: Are there rate limits, pagination limits, or maximum `total_cents` limits?]
 
 ## Open questions
 
 * [Needs input: Who are the consumers of the Invoice API?]
 * [Needs input: Is authentication required for these endpoints, and if so, what mechanism should be used?]
 * [Needs input: Is an API versioning strategy required?]
-* [Needs input: Are there rate limits, pagination limits, or maximum amount_cents limits?]
+* [Needs input: Are there rate limits, pagination limits, or maximum total_cents limits?]
