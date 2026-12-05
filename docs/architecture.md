@@ -1,5 +1,10 @@
 ---
-title: Invoice service architecture
+type: software-architecture
+state: built
+status: draft
+owner: "Test Writer"
+covers: []
+requirements: []
 ---
 # Invoice service architecture
 
