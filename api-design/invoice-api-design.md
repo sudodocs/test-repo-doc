@@ -11,7 +11,7 @@ requirements: []
 
 ## Purpose
 
-`invoice-service` is a Flask service that provides an HTTP API to list, create, and send invoices (source: `README.md`, `app.py`). It stores invoices in memory in `INVOICES` (source: `app.py`). You can set `INVOICE_PORT` to change the listening port from the default `5000` (source: `README.md`, `app.py`).
+`invoice-service` is a Flask service that provides an HTTP API to list, create, and send invoices (source: `README.md`, `app.py`). It stores invoices in memory in `INVOICES` (source: `app.py`). You can set `INVOICES_LISTEN_PORT` to change the listening port from the default `5000` (source: `README.md`, `app.py`).
 
 ## Consumers
 
@@ -38,12 +38,12 @@ The service does not implement authentication or authorization checks on any rou
 
 * **Method:** `POST` (source: `app.py`)
 * **Path:** `/api/invoices` (source: `app.py`)
-* **Input:** JSON body containing `customer` (string) and `amount_cents` (integer) (source: `app.py`)
-* **Output:** `201 Created` with the created invoice object: `{"id": invoice_id, "customer": data["customer"], "amount_cents": data["amount_cents"], "status": "draft"}` (source: `app.py`)
-* **Errors:** `400 Bad Request` with `{"error": "customer and amount_cents are required"}` if `customer` is missing or falsy, or if `amount_cents` is not an `int` (source: `app.py`)
+* **Input:** JSON body containing `customer` (string) and `total_cents` (integer) (source: `app.py`)
+* **Output:** `201 Created` with the created invoice object: `{"id": invoice_id, "customer": data["customer"], "total_cents": data["total_cents"], "status": "draft"}` (source: `app.py`)
+* **Errors:** `400 Bad Request` with `{"error": "customer and total_cents are required"}` if `customer` is missing or falsy, or if `total_cents` is not an `int` (source: `app.py`)
 * **Permission:** None (source: `app.py`)
 
-### `POST /api/invoices/<int:invoice_id>/send`
+### `POST /api/invoices/<int:invoice_id>/dispatch`
 
 * **Method:** `POST` (source: `app.py`)
 * **Path:** `/api/invoices/<int:invoice_id>/send` (source: `app.py`)
@@ -54,8 +54,8 @@ The service does not implement authentication or authorization checks on any rou
 
 ## Errors
 
-* `400 Bad Request`: Returned by `create_invoice` as `{"error": "customer and amount_cents are required"}` when `customer` is missing or falsy, or `amount_cents` is not an `int` (source: `app.py`).
-* `404 Not Found`: Returned by `send_invoice` as `{"error": "not found"}` when `invoice_id` is not in `INVOICES` (source: `app.py`).
+* `400 Bad Request`: Returned by `create_invoice` as `{"error": "customer and total_cents are required"}` when `customer` is missing or falsy, or `total_cents` is not an `int` (source: `app.py`).
+* `404 Not Found`: Returned by `dispatch_invoice` as `{"error": "not found"}` when `invoice_id` is not in `INVOICES` (source: `app.py`).
 
 ## Versioning
 
