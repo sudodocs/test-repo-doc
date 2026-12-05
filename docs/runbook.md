@@ -1,5 +1,10 @@
 ---
-title: Invoice service runbook
+type: runbook
+state: built
+status: draft
+owner: "Test Writer"
+covers: []
+requirements: []
 ---
 # Invoice service runbook
 
